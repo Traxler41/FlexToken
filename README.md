@@ -1,66 +1,145 @@
-## Foundry
+# 🚀 Flex Protocol
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+A modular smart contract system built with Solidity and Foundry, featuring an ERC20 token (**FLX**) and a decentralized raffle mechanism powered by on-chain logic and Chainlink price feeds.
 
-Foundry consists of:
+---
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+## 🧠 Overview
 
-## Documentation
+Flex Protocol is designed as a foundational DeFi system combining:
 
-https://book.getfoundry.sh/
+* 💰 **ERC20 Token (FlexToken)**
+* 🎟️ **Raffle Mechanism (FlexRaffle)**
+* 🔗 **Chainlink Price Feeds Integration**
 
-## Usage
+The architecture separates concerns between token logic and application logic, enabling scalability and future upgrades like staking, governance, and VRF-based randomness.
 
-### Build
+---
 
-```shell
-$ forge build
+## 🧩 Architecture
+
+```
+User → FlexRaffle → FlexToken
+         ↓
+   Chainlink Price Feed
 ```
 
-### Test
+### 🔹 FlexToken
 
-```shell
-$ forge test
+* ERC20-compliant token
+* Pausable transfers
+* Burnable tokens
+* Owner-controlled pause/unpause
+
+### 🔹 FlexRaffle
+
+* Accepts ETH based on USD-denominated entry fee
+* Distributes FLX tokens to users
+* Allows users to enter raffle using FLX
+* Tracks participants and prevents duplicate entries
+* Uses pseudo-randomness (upgradeable to VRF)
+
+---
+
+## ⚙️ Tech Stack
+
+* 🧪 Foundry (Forge, Cast, Anvil)
+* 🧾 Solidity ^0.8.18
+* 🔐 OpenZeppelin Contracts
+* 🔗 Chainlink Price Feeds
+
+---
+
+## 📦 Installation
+
+```bash
+git clone https://github.com/your-username/FlexToken.git
+cd FlexToken
+forge install
 ```
 
-### Format
+---
 
-```shell
-$ forge fmt
+## 🛠️ Build
+
+```bash
+forge build
 ```
 
-### Gas Snapshots
+---
 
-```shell
-$ forge snapshot
+## 🧪 Test
+
+```bash
+forge test -vvv
 ```
 
-### Anvil
+---
 
-```shell
-$ anvil
+## 🚀 Deployment
+
+```bash
+forge script script/DeployFlexRaffle.s.sol --rpc-url <RPC_URL> --private-key <PRIVATE_KEY> --broadcast
 ```
 
-### Deploy
+---
 
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
+## 🔍 Key Features
 
-### Cast
+* ✅ Modular contract design
+* ✅ On-chain token distribution
+* ✅ ETH → USD conversion using Chainlink
+* ✅ Secure transfer handling with OpenZeppelin
+* ✅ Raffle participation tracking
+* 🚧 Upgrade path to Chainlink VRF for verifiable randomness
 
-```shell
-$ cast <subcommand>
-```
+---
 
-### Help
+## ⚠️ Known Limitations
 
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
-```
+* ❗ Uses pseudo-randomness (not production-safe)
+* ❗ No automation (manual raffle execution)
+* ❗ No staking or reward distribution yet
+
+---
+
+## 🛣️ Roadmap
+
+* [ ] Integrate Chainlink VRF for randomness
+* [ ] Add staking mechanism
+* [ ] Introduce DAO governance
+* [ ] Automate raffle execution (Chainlink Keepers)
+* [ ] Frontend integration (Next.js + Ethers.js)
+
+---
+
+## 👨‍💻 Author
+
+**Supravo Sarkar**
+
+* Smart Contract Developer
+* Focus: Solidity, Foundry, DeFi Systems
+
+---
+
+## 📜 License
+
+MIT License
+
+---
+
+## 🤝 Contributing
+
+Contributions, issues, and feature requests are welcome.
+
+---
+
+## ⭐ Acknowledgements
+
+* OpenZeppelin for secure smart contract standards
+* Chainlink for decentralized oracle infrastructure
+* Foundry for blazing fast Solidity development
+
+---
+
+> “The more I build, the more I understand.” 🚀
