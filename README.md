@@ -53,7 +53,7 @@ User → FlexRaffle → FlexToken
 ## 📦 Installation
 
 ```bash
-git clone https://github.com/your-username/FlexToken.git
+git clone https://github.com/Traxler41/FlexToken.git
 cd FlexToken
 forge install
 ```
